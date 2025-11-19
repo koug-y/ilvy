@@ -1,8 +1,10 @@
 "use client";
 
 import { useState, useCallback } from "react";
+import { AnimatePresence } from "framer-motion";
 import LoveCards from "./components/LoveCards";
 import NoiseOverlay from "./components/NoiseOverlay";
+import OpeningTransition from "./components/OpeningTransition";
 
 const PHRASES = [
   "I love you",
@@ -22,6 +24,7 @@ interface Heart {
 }
 
 export default function Home() {
+  const [showIntro, setShowIntro] = useState(true);
   const [phraseIndex, setPhraseIndex] = useState(0);
   const [hearts, setHearts] = useState<Heart[]>([]);
   const [isPressed, setIsPressed] = useState(false);
@@ -95,6 +98,10 @@ export default function Home() {
       className="min-h-screen w-full flex flex-col items-center justify-start pt-20 pb-10 bg-gradient-to-br from-rose-100 via-pink-50 to-orange-50 overflow-hidden relative select-none"
       onClick={handleGlobalClick}
     >
+      <AnimatePresence>
+        {showIntro && <OpeningTransition onComplete={() => setShowIntro(false)} />}
+      </AnimatePresence>
+
       <NoiseOverlay />
       
       {/* Ambient background blobs */}
